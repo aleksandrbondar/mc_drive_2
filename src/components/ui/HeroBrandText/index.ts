@@ -1,0 +1,1 @@
+export { HeroBrandText } from './HeroBrandText';

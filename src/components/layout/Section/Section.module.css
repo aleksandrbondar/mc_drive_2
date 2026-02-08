@@ -1,0 +1,10 @@
+.section {
+  max-inline-size: var(--max-container-width);
+  inline-size: 100%;
+  margin-inline: auto;
+
+  *:where([data-gsap]) {
+    opacity: 0;
+    will-change: opacity, transform;
+  }
+}

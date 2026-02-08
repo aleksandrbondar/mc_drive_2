@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root {
+  --background: oklch(100% 0.00011 271.152);
+  --foreground: oklch(24.033% 0.0524 272.464);
+  --color-accent: oklch(79.381% 0.15797 79.377);
+  --color-gray: oklch(25.615% 0.00003 271.152);
+
+  --transition-hover: all 0.3s ease-in-out;
+  --transition-navbar: all 0.3s ease-in-out;
+
+  /* touch devices animation */
+  --active-scale: 0.9;
+  --hover-scale: 1.05;
+
+  --header-height: 6rem;
+  --footer-height: 6rem;
+
+  --max-container-width: 97.5rem;
+
+  --section-gap: 6rem;
+
+  --border-radius: 1.5rem;
+
+  --logo-z-index: 11;
+  --burger-z-index: 11;
+  --navbar-z-index: 10;
+}

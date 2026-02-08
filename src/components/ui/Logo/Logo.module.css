@@ -1,0 +1,41 @@
+.logo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  block-size: 100%;
+}
+
+.video,
+.image {
+  border-radius: inherit;
+  transform: scale(1.25);
+  transition: var(--transition-hover);
+}
+
+@container logo (width < 74rem) {
+  .logo {
+    z-index: var(--logo-z-index);
+  }
+}
+
+/* TODO: add animation */
+@media (any-hover: hover) {
+  .logo:hover {
+
+    .video,
+    .image {
+      transform: scale(1.7);
+    }
+  }
+}
+
+@media (any-hover: none) {
+  .logo:active {
+
+    .video,
+    .image {
+      transform: scale(1.7);
+    }
+  }
+}

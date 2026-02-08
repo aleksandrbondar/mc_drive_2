@@ -1,0 +1,25 @@
+  body {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100vh;
+  }
+
+  header,
+  main,
+  footer {
+    padding-inline: 1.25rem;
+  }
+
+  main {
+    position: relative;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    gap: var(--section-gap);
+    padding-block: calc(var(--section-gap) / 2);
+    background-image: url('/bg-body.webp');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+  }

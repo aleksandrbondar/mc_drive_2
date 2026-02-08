@@ -1,0 +1,48 @@
+.container {
+  display: inline-flex;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 1;
+  flex-grow: 0;
+  column-gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  background-color: var(--color-accent);
+  border-width: 2px;
+  border-style: solid;
+  border-color: var(--color-accent);
+  border-radius: 2rem;
+  transition: var(--transition-hover);
+}
+
+/* Focus styles for keyboard navigation */
+.link:focus-visible {
+  outline: 3px solid var(--foreground);
+  outline-offset: 4px;
+}
+
+@media (any-hover: hover) {
+  .link:hover {
+    border-color: var(--foreground);
+    scale: var(--hover-scale);
+
+    .icon {
+      transform: scale(1.2);
+    }
+  }
+}
+
+@media (any-hover: none) {
+  .link:active {
+    scale: var(--active-scale);
+  }
+}
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  transition: var(--transition-hover);
+}

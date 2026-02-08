@@ -1,0 +1,38 @@
+.dot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 2rem;
+  inline-size: 2rem;
+  flex-shrink: 0;
+}
+
+.dot::before,
+.dot::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+}
+
+.dot::before {
+  block-size: 1rem;
+  inline-size: 1rem;
+  background-color: var(--color-accent);
+  box-shadow: 0 0 0.25rem 0.25rem white;
+}
+
+.dot::after {
+  inset: 0;
+  background-color: var(--color-accent);
+  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,74 @@
+.heroWrapper {
+  block-size: max(calc(100vh - 12rem), 30rem);
+  container-name: hero-wrapper;
+  container-type: size;
+}
+
+.hero {
+  inline-size: 100%;
+  block-size: 100%;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-rows: 1fr;
+  gap: 2rem;
+}
+
+.contentWrapper {
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.imageWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.header {
+  max-inline-size: 36ch;
+  font-family: var(--font-body);
+  color: var(--color-gray);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: -0.021em;
+  text-decoration: none;
+  user-select: none;
+  text-wrap: pretty;
+}
+
+/* Skip to content functionality */
+.heroWrapper:focus-within {
+  scroll-margin-top: 2rem;
+}
+
+@container hero-wrapper (aspect-ratio < 1/1) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1.25fr;
+  }
+
+  .contentWrapper {
+    align-items: center;
+  }
+
+  .heroAction {
+    --flex-direction: row;
+    --align-items: center;
+  }
+
+}
+
+@container hero-wrapper (block-size < 50rem) {
+  .header {
+    font-size: 1rem;
+  }
+}
