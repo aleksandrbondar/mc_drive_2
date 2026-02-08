@@ -10,7 +10,7 @@
   --transition-navbar: all 0.3s ease-in-out;
 
   /* touch devices animation */
-  --active-scale: 0.9;
+  --active-scale: 0.75;
   --hover-scale: 1.05;
 
   --header-height: 6rem;

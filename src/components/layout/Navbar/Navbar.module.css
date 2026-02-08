@@ -15,7 +15,7 @@
       position: fixed;
       inset: 0;
       z-index: var(--navbar-z-index);
-      background-image: url('/bg-navbar.png');
+      background-image: url('/bg-navbar.webp');
       background-repeat: no-repeat;
       background-size: cover;
       background-position: center;

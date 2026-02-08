@@ -1,30 +1,30 @@
-import { Section } from '@/components/layout';
 import styles from './Hero.module.css';
+import { Section } from '@/components/layout';
 import { HeroBrandText, HeroAction, LinkButton } from '@/components/ui';
 import Image from 'next/image';
 import { useId } from 'react';
 
 export function Hero() {
   const id = useId();
-  const dataGsap = 'hero';
+  const gsapId = useId();
   return (
-    <Section dataGsap={dataGsap} ariaLabelBy={id}>
+    <Section gsapId={gsapId} ariaLabelBy={id}>
       <div className={styles.heroWrapper}>
         <div className={styles.hero}>
 
           <div className={styles.contentWrapper}>
 
-            <h1 id={id} data-gsap={dataGsap} className={styles.header}>
+            <h1 id={id} data-gsap={gsapId} data-gsap-order="1" className={styles.header}>
               Центр для вивчення англійської, німецької та польської, який допомагає вам
               стати експертом у спілкуванні. З нами ви зможете вільно спілкуватися, розуміти
               та використовувати мову у повсякденному житті.
             </h1>
 
-            <div data-gsap={dataGsap} style={{ order: '-1' }}>
+            <div data-gsap={gsapId} style={{ order: '-1' }} data-gsap-order="0">
               <HeroAction className={styles.heroAction} />
             </div>
 
-            <div data-gsap={dataGsap}>
+            <div data-gsap={gsapId} data-gsap-order="2">
               <LinkButton
                 href={{ pathname: '/courses' }}
                 ariaLabel="Переглянути доступні курси іноземних мов"
@@ -36,7 +36,8 @@ export function Hero() {
 
           <div className={styles.imageWrapper}>
             <Image
-              data-gsap={dataGsap}
+              data-gsap={gsapId}
+              data-gsap-order="3"
               style={{ objectFit: 'cover', objectPosition: 'bottom' }}
               src="/home_hero.jpeg"
               fill
@@ -44,7 +45,7 @@ export function Hero() {
               sizes="(max-width: 1024px) 100vw, 60vw"
               priority
             />
-            <div data-gsap={dataGsap}>
+            <div data-gsap={gsapId} data-gsap-order="4">
               <HeroBrandText />
             </div>
           </div>

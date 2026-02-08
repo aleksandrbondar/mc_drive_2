@@ -19,9 +19,10 @@
   padding-inline-start: 1rem;
   padding-inline-end: 2rem;
   gap: 0.5rem;
-  margin-block-start: min(4rem, 3vh);
+  margin-block-start: 4vh;
   backdrop-filter: blur(0.25rem);
   background-color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
 }
 
 @media (any-hover: hover) {
@@ -38,7 +39,7 @@
 
 .brandText {
   font-family: var(--font-heading);
-  font-size: clamp(1.25rem, 3vw, 3rem);
+  font-size: clamp(1.5rem, 3rem, 3vw);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: -0.05em;
