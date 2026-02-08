@@ -14,17 +14,17 @@ export function Hero() {
 
           <div className={styles.contentWrapper}>
 
-            <h1 id={id} data-gsap={gsapId} data-gsap-order="1" className={styles.header}>
+            <h1 id={id} data-gsap={gsapId} className={styles.header}>
               Центр для вивчення англійської, німецької та польської, який допомагає вам
               стати експертом у спілкуванні. З нами ви зможете вільно спілкуватися, розуміти
               та використовувати мову у повсякденному житті.
             </h1>
 
-            <div data-gsap={gsapId} style={{ order: '-1' }} data-gsap-order="0">
+            <div data-gsap={gsapId} style={{ order: '-1' }} >
               <HeroAction className={styles.heroAction} />
             </div>
 
-            <div data-gsap={gsapId} data-gsap-order="2">
+            <div data-gsap={gsapId} >
               <LinkButton
                 href={{ pathname: '/courses' }}
                 ariaLabel="Переглянути доступні курси іноземних мов"
@@ -37,7 +37,6 @@ export function Hero() {
           <div className={styles.imageWrapper}>
             <Image
               data-gsap={gsapId}
-              data-gsap-order="3"
               style={{ objectFit: 'cover', objectPosition: 'bottom' }}
               src="/home_hero.jpeg"
               fill
@@ -45,7 +44,7 @@ export function Hero() {
               sizes="(max-width: 1024px) 100vw, 60vw"
               priority
             />
-            <div data-gsap={gsapId} data-gsap-order="4">
+            <div data-gsap={gsapId} >
               <HeroBrandText />
             </div>
           </div>
