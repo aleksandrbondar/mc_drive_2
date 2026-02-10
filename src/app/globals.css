@@ -21,6 +21,7 @@
   --section-gap: 6rem;
 
   --border-radius: 1.5rem;
+  --border-radius-accent: 0rem 14rem 0rem 14rem;
 
   --logo-z-index: 11;
   --burger-z-index: 11;

@@ -49,7 +49,6 @@
 
   .link[data-active="true"] {
     pointer-events: none;
-    color: var(--color-accent);
   }
 
   @container header (width >=74rem) {

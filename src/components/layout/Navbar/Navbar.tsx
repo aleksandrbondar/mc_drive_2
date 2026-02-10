@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useNavbar } from './useNavbar';
 import { useNavbarIsOpen } from '@/store/navbarStore';
 import { LinkButton, NavbarHighlight } from '@/components/ui';
+import { NAV_LINKS } from '@/config/home';
 import type { Route } from 'next';
 
 interface NavLink {
@@ -14,16 +15,7 @@ interface NavLink {
   order: number;
 }
 
-const navLinks: NavLink[] = [
-  { title: 'Головна сторінка', label: 'Головна', url: '/', order: 1 },
-  { title: 'Про Центр', label: 'Про Центр', url: '/about', order: 2 },
-  { title: 'Вибрати тип навчання', label: 'Навчання', url: '/courses', order: 3 },
-  { title: 'Система "Гіпердрайв"', label: 'Гіпердрайв', url: '/hyperdrive', order: 4 },
-  { title: 'Програма "Race4Fun"', label: 'Race4Fun', url: '/race4fun', order: 5 },
-  { title: 'Контакт з Центром', label: 'Контакт', url: '/contact', order: 6 },
-];
-
-const sortedNavLinks = navLinks.sort((a, b) => a.order - b.order);
+const sortedNavLinks = (NAV_LINKS as NavLink[]).sort((a, b) => a.order - b.order);
 
 export function Navbar() {
   const pathname = usePathname();

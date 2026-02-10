@@ -5,7 +5,13 @@ import { useGSAP } from '@gsap/react';
 import styles from './HeroAction.module.css';
 import { gsap } from '@/lib/gsap';
 
-const LANGUAGES = ['Німецьку', 'Англійську', 'Польську'] as const;
+interface HeroActionProps {
+  prefixText: string;
+  words: readonly string[];
+  suffixText: string;
+  className?: string;
+  dataGsap?: string;
+}
 
 const ANIMATION_CONFIG = {
   duration: 1,
@@ -13,19 +19,8 @@ const ANIMATION_CONFIG = {
   delay: 3,
 } as const;
 
-interface HeroActionProps {
-  className?: string;
-  prefixText?: string;
-  suffixText?: string;
-  words?: readonly string[];
-}
 
-export function HeroAction({
-  className,
-  prefixText = 'Вчи',
-  suffixText = 'з нами!',
-  words = LANGUAGES,
-}: HeroActionProps) {
+export function HeroAction({ prefixText, words, suffixText, className, dataGsap }: HeroActionProps) {
   const animatedTextRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLParagraphElement>(null);
 
@@ -71,6 +66,7 @@ export function HeroAction({
       ref={containerRef}
       className={className ? `${styles.heroAction} ${className}` : styles.heroAction}
       aria-label={ariaLabel}
+      data-gsap={dataGsap}
     >
       <span className={styles.staticWord} aria-hidden="true">
         {prefixText}

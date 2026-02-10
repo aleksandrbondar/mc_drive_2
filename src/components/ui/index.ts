@@ -6,3 +6,4 @@ export * from './DevCurrectRemHelper';
 export * from './HeroBrandText'
 export * from './HeroAction';
 export * from './PingDot';
+export * from './DecorativeCurcle';

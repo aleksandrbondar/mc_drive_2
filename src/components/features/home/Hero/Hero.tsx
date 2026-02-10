@@ -1,8 +1,11 @@
 import styles from './Hero.module.css';
 import { Section } from '@/components/layout';
-import { HeroBrandText, HeroAction, LinkButton } from '@/components/ui';
+import { HeroBrandText, HeroAction, LinkButton, DecorativeCurcle } from '@/components/ui';
+import { BRAND_TEXT, H1_TEXT, HERO_LINK, HERO_ACTION } from '@/config/home';
 import Image from 'next/image';
 import { useId } from 'react';
+
+
 
 export function Hero() {
   const id = useId();
@@ -13,31 +16,29 @@ export function Hero() {
         <div className={styles.hero}>
 
           <div className={styles.contentWrapper}>
-
             <h1 id={id} data-gsap={gsapId} className={styles.header}>
-              Центр для вивчення англійської, німецької та польської, який допомагає вам
-              стати експертом у спілкуванні. З нами ви зможете вільно спілкуватися, розуміти
-              та використовувати мову у повсякденному житті.
+              {H1_TEXT}
+              <DecorativeCurcle />
             </h1>
 
-            <div data-gsap={gsapId} style={{ order: '-1' }} >
-              <HeroAction className={styles.heroAction} />
-            </div>
+            <HeroAction dataGsap={gsapId} className={styles.heroAction} {...HERO_ACTION} />
 
-            <div data-gsap={gsapId} >
-              <LinkButton
-                href={{ pathname: '/courses' }}
-                ariaLabel="Переглянути доступні курси іноземних мов"
-              >
-                Йди на обгін
-              </LinkButton>
-            </div>
+            <LinkButton
+              href={{ pathname: HERO_LINK.url }}
+              ariaLabel={HERO_LINK.ariaLabel}
+              dataGsap={gsapId}
+            >
+              {HERO_LINK.text}
+            </LinkButton>
           </div>
 
           <div className={styles.imageWrapper}>
             <Image
               data-gsap={gsapId}
-              style={{ objectFit: 'cover', objectPosition: 'bottom' }}
+              style={{
+                objectFit: 'cover',
+                objectPosition: 'bottom',
+              }}
               src="/home_hero.jpeg"
               fill
               alt="Студенти Multilingual Center Drive вивчають іноземні мови в інтерактивному класі"
@@ -45,7 +46,7 @@ export function Hero() {
               priority
             />
             <div data-gsap={gsapId} >
-              <HeroBrandText />
+              <HeroBrandText {...BRAND_TEXT} />
             </div>
           </div>
 

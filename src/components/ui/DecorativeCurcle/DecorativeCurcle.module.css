@@ -1,0 +1,19 @@
+.curcle {
+  --size: 32rem;
+  --color: var(--color-accent);
+
+  position: absolute;
+  transform: translateY(-50%);
+  top: 0;
+  left: 0;
+  z-index: -1;
+  inline-size: var(--size);
+  aspect-ratio: 1/1;
+  border: calc(var(--size) * 0.2) solid var(--color);
+  border-radius: 9999px;
+  outline: 2px solid var(--color);
+  outline-offset: calc(var(--size) / 5);
+  opacity: 0.25;
+  user-select: none;
+  pointer-events: none;
+}

@@ -6,13 +6,14 @@ import { ExternalLink } from "lucide-react";
 interface LinkButtonProps {
   href: UrlObject;
   children: React.ReactNode;
+  dataGsap?: string;
   linkIcon?: boolean;
   className?: string;
   prefetch?: boolean;
-  ariaLabel?: string;
+  ariaLabel: string;
 }
 
-export function LinkButton({ href, children, linkIcon, className, prefetch, ariaLabel }: LinkButtonProps) {
+export function LinkButton({ href, children, dataGsap, linkIcon, className, prefetch, ariaLabel }: LinkButtonProps) {
   const getAriaLabel = () => {
     if (ariaLabel) return ariaLabel;
     if (typeof children === "string") return children;
@@ -20,7 +21,7 @@ export function LinkButton({ href, children, linkIcon, className, prefetch, aria
   };
 
   return (
-    <div className={styles.container}>
+    <div className={styles.container} data-gsap={dataGsap}>
       <Link
         aria-label={getAriaLabel()}
         href={href}
