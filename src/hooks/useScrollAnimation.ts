@@ -35,7 +35,7 @@ const ANIMATION_TO = {
 } as const;
 
 export function useScrollAnimation<T extends HTMLElement = HTMLElement>(
-  gsapId: string = 'default',
+  dataGsapId: string = 'default',
   options: UseScrollAnimationOptions = {}
 ) {
   const container = useRef<T>(null);
@@ -45,7 +45,7 @@ export function useScrollAnimation<T extends HTMLElement = HTMLElement>(
     if (!container.current || !config.enabled) return;
 
     const elements = container.current.querySelectorAll<HTMLElement>(
-      `[data-gsap="${gsapId}"]`
+      `[data-gsap-id="${dataGsapId}"]`
     );
 
     const elementsArray = Array.from(elements);

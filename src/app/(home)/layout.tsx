@@ -5,7 +5,7 @@ export default function HomeLayout({ children, }: Readonly<{ children: React.Rea
   return (
     <>
       <Header />
-      <main>{children}</main>
+      <main role="main" aria-label="Основний контент сторінки">{children}</main>
       <Footer />
     </>
   );

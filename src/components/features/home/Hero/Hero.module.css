@@ -1,6 +1,6 @@
-.heroWrapper {
-  block-size: max(calc(100vh - 12rem), 30rem);
-  container-name: hero-wrapper;
+.container {
+  block-size: max(calc(100vh - 12rem), 36rem);
+  container-name: hero-container;
   container-type: size;
 }
 
@@ -8,72 +8,56 @@
   inline-size: 100%;
   block-size: 100%;
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  grid-template-rows: 1fr;
-  gap: 2rem;
-}
-
-.contentWrapper {
-  position: relative;
-  z-index: 1;
-  inline-size: 100%;
-  block-size: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  place-items: center;
   gap: 1rem;
 }
 
-.header {
-  max-inline-size: 36ch;
-  font-family: var(--font-body);
-  color: var(--color-gray);
-  font-size: 1.125rem;
-  font-weight: 400;
-  line-height: 1.7;
-  letter-spacing: -0.021em;
-  text-decoration: none;
-  user-select: none;
-  text-wrap: pretty;
-}
-
-.heroAction {
-  order: -1;
-}
-
-.imageWrapper {
-  position: relative;
-  z-index: 1;
+.content {
   display: flex;
   flex-direction: column;
-  align-items: start;
-  border-radius: var(--border-radius-accent);
-  overflow: hidden;
 }
 
-@container hero-wrapper (aspect-ratio < 1/1) {
+.action {
+  margin-block-end: 1rem;
+  text-align: center;
+}
+
+.image {
+  block-size: auto;
+  filter: drop-shadow(0 0 1rem var(--color-accent));
+}
+
+@container hero-container (aspect-ratio < 1/1) {
   .hero {
     grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1.25fr;
+    grid-template-rows: 1fr 1fr;
   }
 
-  .contentWrapper {
+  .content {
     align-items: center;
   }
 
   .header {
     text-align: center;
+    max-inline-size: 44ch;
   }
 
-  .heroAction {
-    --flex-direction: row;
-    --align-items: center;
+  .image {
+    max-inline-size: 84%;
   }
-
 }
 
-@container hero-wrapper (block-size < 50rem) {
-  .header {
-    font-size: 1rem;
+@container hero-container (aspect-ratio >=1/1) {
+  .hero {
+    grid-template-columns: 1fr 1.5fr;
+    grid-template-rows: 1fr;
+  }
+
+  .content {
+    align-items: flex-start;
+  }
+
+  .image {
+    max-inline-size: 100%;
   }
 }

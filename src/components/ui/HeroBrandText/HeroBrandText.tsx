@@ -1,21 +1,15 @@
-import { PingDot } from '../PingDot';
+import { ComponentProps } from 'react';
 import styles from './HeroBrandText.module.css';
+import { BRAND_TEXT } from '@/config/home.config';
 
-interface HeroBrandTextProps {
-  primary: string;
-  accent: string;
-  dataGsap?: string;
-}
 
-export function HeroBrandText({ primary, accent, dataGsap }: HeroBrandTextProps) {
+
+export function HeroBrandText({ ...props }: ComponentProps<'p'>) {
   return (
-    <div className={styles.container} data-gsap={dataGsap} role="text" aria-label={`${primary} ${accent}`}>
-      <PingDot />
-
-      <p className={styles.text} aria-hidden="true">
-        <span className={styles.primary}>{primary}</span>
-        <span className={styles.accent}>{accent}</span>
-      </p>
-    </div>
+    <p className={styles.container} {...props} role="text">
+      {BRAND_TEXT.primary}
+      {`\u00A0`}
+      <span className={styles.accent}>{BRAND_TEXT.accent}</span>
+    </p>
   );
 }

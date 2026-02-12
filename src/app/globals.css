@@ -5,6 +5,11 @@
   --foreground: oklch(24.033% 0.0524 272.464);
   --color-accent: oklch(79.381% 0.15797 79.377);
   --color-gray: oklch(25.615% 0.00003 271.152);
+  --bg-accent: oklch(79.381% 0.15797 79.377 / 0.5);
+  --shadow-accent: oklch(79.381% 0.15797 79.377 / 0.25);
+
+  --bg-body-image: url('/bg-body.webp');
+  --bg-navbar-image: url('/bg-navbar.webp');
 
   --transition-hover: all 0.3s ease-in-out;
   --transition-navbar: all 0.3s ease-in-out;

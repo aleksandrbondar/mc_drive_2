@@ -1,7 +1,3 @@
-.container {
-  display: inline-flex;
-}
-
 .link {
   display: flex;
   align-items: center;
@@ -18,18 +14,11 @@
   transition: var(--transition-hover);
 }
 
-/* Focus styles for keyboard navigation */
-.link:focus-visible {
-  outline: 3px solid var(--foreground);
-  outline-offset: 4px;
-}
-
 @media (any-hover: hover) {
-  .link:hover {
+  .link:is(:hover, :focus-visible) {
     border-color: var(--foreground);
-    scale: var(--hover-scale);
 
-    .icon {
+    svg {
       transform: scale(1.2);
     }
   }
@@ -41,7 +30,7 @@
   }
 }
 
-.icon {
+.link>svg {
   width: 1.5rem;
   height: 1.5rem;
   transition: var(--transition-hover);

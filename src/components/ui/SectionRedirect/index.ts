@@ -1,0 +1,1 @@
+export { SectionRedirect } from './SectionRedirect';

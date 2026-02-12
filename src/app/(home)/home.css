@@ -18,7 +18,7 @@
     inline-size: 100%;
     gap: var(--section-gap);
     padding-block: calc(var(--section-gap) / 2);
-    background-image: url('/bg-body.webp');
+    background-image: var(--bg-body-image);
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;

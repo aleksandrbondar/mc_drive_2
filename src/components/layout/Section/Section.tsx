@@ -1,22 +1,24 @@
 'use client';
 
+import { ComponentProps } from 'react';
 import styles from './Section.module.css';
 import { useScrollAnimation } from '@/hooks';
 
-interface SectionProps {
+interface SectionProps extends ComponentProps<'section'> {
   children: React.ReactNode;
-  gsapId?: string;
-  ariaLabelBy: string;
+  dataGsapId: string;
+  className?: string;
 }
 
-export function Section({ children, gsapId, ariaLabelBy }: SectionProps) {
-  const container = useScrollAnimation(gsapId);
+export function Section({ children, dataGsapId, className, ...props }: SectionProps) {
+
+  const container = useScrollAnimation(dataGsapId);
   return (
     <section
+      className={`${styles.section} ${className ?? ''}`}
       ref={container}
-      aria-labelledby={ariaLabelBy}
-      className={styles.section}
       role="region"
+      {...props}
     >
       {children}
     </section>

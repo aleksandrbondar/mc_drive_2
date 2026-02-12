@@ -3,18 +3,16 @@
 import Image from 'next/image';
 import { useAutoplay } from './useAutoplay';
 import styles from './Logo.module.css';
-
-const VIDEO_SRC = '/logo-video.webm';
-const POSTER_SRC = '/logo-image.webp';
+import { POSTER_SRC, SITE_NAME, VIDEO_SRC } from '@/config/home.config';
 
 function LogoImage() {
   return (
     <Image
       src={POSTER_SRC}
-      alt="Логотип Multilingual Centre Drive"
+      alt={`Логотип ${SITE_NAME}`}
       className={styles.image}
       fill
-      sizes='100px'
+      sizes="100px"
       priority
     />
   );
@@ -30,6 +28,7 @@ function LogoVideo() {
       loop
       playsInline
       preload="metadata"
+      aria-label={`Анімований логотип ${SITE_NAME}`}
     >
       <source src={VIDEO_SRC} type="video/webm" />
     </video>

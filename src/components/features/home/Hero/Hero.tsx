@@ -1,54 +1,76 @@
 import styles from './Hero.module.css';
 import { Section } from '@/components/layout';
-import { HeroBrandText, HeroAction, LinkButton, DecorativeCurcle } from '@/components/ui';
-import { BRAND_TEXT, H1_TEXT, HERO_LINK, HERO_ACTION } from '@/config/home';
+import { HeroBrandText, LinkButton, HeroTitle, AnimatedWords } from '@/components/ui';
+import { H1_TEXT, HERO_LINK, HERO_ACTION, HERO_IMAGE } from '@/config/home.config';
+import { ExternalLink } from 'lucide-react';
 import Image from 'next/image';
 import { useId } from 'react';
 
 
 
 export function Hero() {
-  const id = useId();
-  const gsapId = useId();
+  const ariaId = useId();
+  const dataGsapId = useId();
+  const actionAriaLabel = `${HERO_ACTION.prefixText} ${HERO_ACTION.words.join(', ')} ${HERO_ACTION.suffixText}`;
   return (
-    <Section gsapId={gsapId} ariaLabelBy={id}>
-      <div className={styles.heroWrapper}>
+    <Section dataGsapId={dataGsapId} aria-labelledby={ariaId}>
+      <div className={styles.container}>
         <div className={styles.hero}>
 
-          <div className={styles.contentWrapper}>
-            <h1 id={id} data-gsap={gsapId} className={styles.header}>
+          <div className={styles.content}>
+
+            <h1
+              className={styles.header}
+              style={{ order: 3 }}
+              id={ariaId}
+              data-gsap-id={dataGsapId}
+            >
               {H1_TEXT}
-              <DecorativeCurcle />
             </h1>
 
-            <HeroAction dataGsap={gsapId} className={styles.heroAction} {...HERO_ACTION} />
-
-            <LinkButton
-              href={{ pathname: HERO_LINK.url }}
-              ariaLabel={HERO_LINK.ariaLabel}
-              dataGsap={gsapId}
-            >
-              {HERO_LINK.text}
-            </LinkButton>
-          </div>
-
-          <div className={styles.imageWrapper}>
-            <Image
-              data-gsap={gsapId}
-              style={{
-                objectFit: 'cover',
-                objectPosition: 'bottom',
-              }}
-              src="/home_hero.jpeg"
-              fill
-              alt="Студенти Multilingual Center Drive вивчають іноземні мови в інтерактивному класі"
-              sizes="(max-width: 1024px) 100vw, 60vw"
-              priority
+            <HeroBrandText
+              style={{ order: 1 }}
+              data-gsap-id={dataGsapId}
             />
-            <div data-gsap={gsapId} >
-              <HeroBrandText {...BRAND_TEXT} />
+
+            <HeroTitle
+              style={{ order: 2 }}
+              data-gsap-id={dataGsapId}
+              role='text'
+              aria-label={actionAriaLabel}
+              className={styles.action}
+            >
+              <span aria-hidden>{HERO_ACTION.prefixText}</span>
+              {`\u00A0`}
+              <AnimatedWords aria-hidden wordsArray={HERO_ACTION.words} />
+              {`\u00A0`}
+              <span aria-hidden>{HERO_ACTION.suffixText}</span>
+            </HeroTitle>
+
+            <div
+              style={{ order: 4 }}
+              data-gsap-id={dataGsapId}
+            >
+              <LinkButton
+                href={{ pathname: HERO_LINK.url }}
+                aria-label={HERO_LINK.ariaLabel}
+              >
+                {HERO_LINK.text}
+                <ExternalLink aria-hidden="true" />
+              </LinkButton>
             </div>
           </div>
+
+          <Image
+            data-gsap-id={dataGsapId}
+            className={styles.image}
+            src={HERO_IMAGE.src}
+            width={HERO_IMAGE.width}
+            height={HERO_IMAGE.height}
+            alt={HERO_IMAGE.alt}
+            sizes="(max-width: 1024px) 100vw, 60vw"
+            priority
+          />
 
         </div>
       </div>

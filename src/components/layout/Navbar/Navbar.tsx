@@ -5,8 +5,9 @@ import { usePathname } from 'next/navigation';
 import { useNavbar } from './useNavbar';
 import { useNavbarIsOpen } from '@/store/navbarStore';
 import { LinkButton, NavbarHighlight } from '@/components/ui';
-import { NAV_LINKS } from '@/config/home';
+import { ACCENT_NAV_LINK, NAV_LINKS } from '@/config/home.config';
 import type { Route } from 'next';
+import { ExternalLink } from 'lucide-react';
 
 interface NavLink {
   url: Route;
@@ -27,6 +28,8 @@ export function Navbar() {
       ref={navbarRef}
       className={styles.navbar}
       data-open={isOpen || undefined}
+      role="navigation"
+      aria-label="Головна навігація"
     >
       <NavbarHighlight highlightRef={highlightRef} />
 
@@ -34,6 +37,7 @@ export function Navbar() {
         const isActive = pathname === link.url;
         return (
           <Link
+            role="link"
             key={link.url}
             href={link.url}
             title={link.title}
@@ -47,20 +51,22 @@ export function Navbar() {
             onFocus={(e) => updateHighlight(e.currentTarget)}
             onMouseLeave={() => updateHighlight()}
             onBlur={() => updateHighlight()}
-            onClick={(e) => {
-              updateHighlight(e.currentTarget)
-              sessionStorage.setItem('isNavLinkClicked', 'true');
-            }}>
+            onClick={(e) => updateHighlight(e.currentTarget)}
+          >
             {link.label}
           </Link>
         );
       })}
 
       <LinkButton
-        href={{ pathname: '/some-path' }}
+        role="link"
+        href={{ pathname: ACCENT_NAV_LINK.url }}
+        className={styles.accentLink}
+        aria-label={ACCENT_NAV_LINK.title}
         prefetch={false}
-        className={styles.personalLink}>
-        Особистий кабінет
+      >
+        {ACCENT_NAV_LINK.title}
+        <ExternalLink aria-hidden="true" />
       </LinkButton>
 
     </nav>

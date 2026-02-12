@@ -1,0 +1,10 @@
+.title {
+  color: var(--foreground);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 2.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  flex-direction: var(--flex-direction);
+  align-items: var(--align-items);
+}

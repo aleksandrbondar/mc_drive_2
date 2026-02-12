@@ -1,7 +1,7 @@
   .header {
     block-size: var(--header-height);
     background-color: var(--background);
-    border-bottom: 2px solid var(--color-accent);
+    border-bottom: 2px solid var(--foreground);
     container-name: header;
     container-type: inline-size;
   }
@@ -27,7 +27,7 @@
   }
 
   @container header (width < 74rem) {
-    .personalLink {
+    .accentLink {
       display: none !important;
     }
   }

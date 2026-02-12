@@ -3,7 +3,7 @@
   inline-size: 100%;
   margin-inline: auto;
 
-  *:where([data-gsap]) {
+  *:where([data-gsap-id]) {
     opacity: 0;
     will-change: opacity, transform;
   }

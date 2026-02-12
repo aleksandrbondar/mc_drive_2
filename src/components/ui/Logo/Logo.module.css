@@ -13,7 +13,7 @@
   transition: var(--transition-hover);
 }
 
-@container logo (width < 74rem) {
+@container header (inline-size < 74rem) {
   .logo {
     z-index: var(--logo-z-index);
   }
@@ -37,5 +37,13 @@
     .image {
       transform: scale(1.7);
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .video,
+  .image {
+    transition: none;
   }
 }
