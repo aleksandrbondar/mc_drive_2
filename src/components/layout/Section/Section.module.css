@@ -5,6 +5,5 @@
 
   *:where([data-gsap-id]) {
     opacity: 0;
-    will-change: opacity, transform;
   }
 }
