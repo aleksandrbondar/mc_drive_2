@@ -1,5 +1,6 @@
 .container {
   position: relative;
+  color: var(--foreground);
   font-family: var(--font-heading);
   font-size: clamp(2rem, 2.5vw, 3rem);
   letter-spacing: -0.05em;
@@ -9,7 +10,7 @@
   text-transform: uppercase;
   background-color: var(--color-accent);
   padding-block: 1rem;
-  padding-inline-end: 2rem;
+  padding-inline-end: 3rem;
   border-end-end-radius: 9999px;
   border-start-end-radius: 9999px;
 }
@@ -25,8 +26,8 @@
   transform: translateX(-100%);
 }
 
-.accent {
-  text-wrap: nowrap;
+.container span {
+  white-space: nowrap;
   text-decoration: underline;
   text-decoration-color: var(--foreground);
 }

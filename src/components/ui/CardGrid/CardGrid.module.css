@@ -1,0 +1,9 @@
+.list {
+  --gap-grid: 6rem;
+
+  display: grid;
+  justify-content: center;
+  grid-auto-rows: 1fr;
+  gap: var(--gap-grid);
+  margin-block-end: calc(var(--gap-grid) / 2);
+}

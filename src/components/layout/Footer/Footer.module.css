@@ -1,4 +1,5 @@
   .footer {
+    color: var(--foreground);
     display: grid;
     place-items: center;
     block-size: var(--footer-height);

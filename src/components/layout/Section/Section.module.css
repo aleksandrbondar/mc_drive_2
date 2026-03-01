@@ -3,7 +3,6 @@
   inline-size: 100%;
   margin-inline: auto;
 
-  *:where([data-gsap-id]) {
-    opacity: 0;
-  }
+  container-name: section;
+  container-type: inline-size;
 }

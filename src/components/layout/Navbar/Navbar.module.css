@@ -1,32 +1,33 @@
   .navbar {
-    display: flex;
+    background-color: var(--background);
   }
 
   .link {
-    transition: var(--transition-navbar);
+    padding-inline: 1.5rem;
+    padding-block: 0.875rem;
   }
 
   .link[data-active="true"] {
     pointer-events: none;
   }
 
-  @container header (inline-size < 74rem) {
+
+  /* MOBILE NAVBAR */
+  @container header (inline-size < 70rem) {
     .navbar {
+      display: flex;
+      position: fixed;
+      z-index: var(--navbar-z-index);
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      position: fixed;
       inset: 0;
-      z-index: var(--navbar-z-index);
-      background-image: var(--bg-navbar-image);
-      background-repeat: no-repeat;
-      background-size: cover;
-      background-position: center;
-      transition: var(--transition-navbar);
-      transform: translateX(100%);
-      pointer-events: none;
       opacity: 0;
+      transform: translateX(100%);
+      transition: transform var(--transition-duration) var(--transition-easing),
+        opacity var(--transition-duration) var(--transition-easing);
       will-change: transform, opacity;
+      pointer-events: none;
     }
 
     .navbar[data-open="true"] {
@@ -35,37 +36,79 @@
       pointer-events: auto;
     }
 
+    .navbar::before,
+    .navbar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      mask: var(--bg-mask-image) repeat-y center / cover;
+      mask-size: 100%;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+      animation-name: fadeGradient;
+      animation-play-state: paused;
+    }
+
+    .navbar[data-open="true"]::before,
+    .navbar[data-open="true"]::after {
+      animation-play-state: running;
+    }
+
+    .navbar::before {
+      background: linear-gradient(287.7deg, var(--background) 4%, var(--color-accent) 51%);
+      z-index: 12;
+      animation-duration: 8s;
+    }
+
+    .navbar::after {
+      background: linear-gradient(287.42deg, var(--color-accent) 1.5%, var(--background) 30.5%);
+      opacity: 0;
+      z-index: 11;
+      animation-duration: 4s;
+    }
+
     .link {
-      padding: 1.125rem 1.5rem;
+      z-index: 15;
+    }
+
+    @keyframes fadeGradient {
+      0% {
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+
+    @media (any-hover: none) {
+      .link {
+        transition: scale var(--transition-duration) var(--transition-easing);
+        will-change: scale;
+      }
+
+      .link:is(:active) {
+        scale: var(--active-scale);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .link:is(:active) {
+        scale: none;
+      }
     }
   }
 
-  @container header (inline-size >=74rem) {
+  /* DESKTOP NAVBAR */
+  @container header (inline-size >=70rem) {
     .navbar {
+      display: flex;
       position: relative;
-    }
-
-    .link {
-      padding: 0.875rem 1.375rem;
+      border-radius: 999px;
     }
 
     .accentLink {
       display: none !important;
-    }
-  }
-
-  @media (any-hover: none) {
-    .link:active {
-      scale: var(--active-scale);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .navbar {
-      transition: none;
-    }
-
-    .link {
-      transition: none;
     }
   }

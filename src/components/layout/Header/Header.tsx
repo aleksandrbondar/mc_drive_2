@@ -3,7 +3,7 @@ import styles from './Header.module.css';
 import { Navbar } from '../Navbar';
 import { LinkButton } from '@/components/ui';
 import { ExternalLink } from 'lucide-react';
-import { ACCENT_NAV_LINK } from '@/config/home.config';
+import { ACCENT_NAV_LINK } from '@/config/home';
 
 export function Header() {
   return (
@@ -16,7 +16,7 @@ export function Header() {
             role="link"
             href={{ pathname: ACCENT_NAV_LINK.url }}
             className={styles.accentLink}
-            aria-label={ACCENT_NAV_LINK.title}
+            aria-label={ACCENT_NAV_LINK.ariaLabel}
             prefetch={false}
           >
             {ACCENT_NAV_LINK.title}

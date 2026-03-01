@@ -54,13 +54,13 @@
     }
   }
 
-  @container header (width >=74rem) {
+  @container header (width >=70rem) {
     .burger {
       display: none;
     }
   }
 
-  @container header (width < 74rem) {
+  @container header (width < 70rem) {
     .burger {
       display: flex;
       z-index: var(--burger-z-index);

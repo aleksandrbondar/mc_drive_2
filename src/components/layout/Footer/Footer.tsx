@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import style from './Footer.module.css';
-import { SITE_NAME } from '@/config/home.config';
+import { SITE_NAME } from '@/config/home';
 
 
 export function Footer() {

@@ -1,0 +1,65 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  margin-block-end: 1rem;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-block: 0.5rem;
+  gap: 1rem;
+  max-inline-size: 50ch;
+  user-select: none;
+  transition: transform 0.3s ease-out;
+  will-change: transform;
+}
+
+.item:not(:has(svg))::before {
+  content: '';
+  flex-shrink: 0;
+  block-size: 0.5rem;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  inline-size: 0;
+  block-size: 0.1rem;
+  background-color: var(--color-accent);
+  transition: inline-size 0.3s ease-out;
+  will-change: inline-size;
+}
+
+.item:has(svg) svg {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-accent);
+}
+
+@media (any-hover: hover) {
+  .item:is(:hover, :focus-within) {
+    transform: translateX(0.5rem);
+
+    &::after {
+      inline-size: 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+
+  .item::after {
+    transition: none;
+  }
+}

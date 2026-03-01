@@ -10,10 +10,11 @@
 .image {
   border-radius: inherit;
   transform: scale(1.25);
-  transition: var(--transition-hover);
+  transition: transform var(--transition-duration) var(--transition-easing);
+  will-change: transform;
 }
 
-@container header (inline-size < 74rem) {
+@container header (inline-size < 70rem) {
   .logo {
     z-index: var(--logo-z-index);
   }
@@ -21,7 +22,7 @@
 
 /* TODO: add animation */
 @media (any-hover: hover) {
-  .logo:hover {
+  .logo:is(:hover, :focus-visible) {
 
     .video,
     .image {
@@ -31,7 +32,7 @@
 }
 
 @media (any-hover: none) {
-  .logo:active {
+  .logo:is(:active) {
 
     .video,
     .image {

@@ -1,0 +1,85 @@
+  html {
+    scrollbar-color: var(--color-accent) var(--background);
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100vh;
+  }
+
+  header,
+  main,
+  footer {
+    padding-inline: 1.25rem;
+  }
+
+  main {
+    position: relative;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    gap: var(--section-gap);
+    padding-block: calc(var(--section-gap) / 2);
+    overflow: hidden;
+  }
+
+  main::before,
+  main::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    mask: var(--bg-mask-image) repeat-y center / cover;
+    mask-size: 100%;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-name: fadeGradient;
+  }
+
+  main::before {
+    background: linear-gradient(287.7deg, var(--background) 4%, var(--color-accent) 51%);
+    z-index: -1;
+    animation-duration: 10s;
+  }
+
+  main::after {
+    background: linear-gradient(287.42deg, var(--color-accent) 1.5%, var(--background) 30.5%);
+    opacity: 0;
+    z-index: -2;
+    animation-duration: 5s;
+  }
+
+  main [data-animate] {
+    will-change: transform, opacity, filter, scale;
+  }
+
+  img {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    main [data-animate] {
+      will-change: auto;
+    }
+
+    main::before,
+    main::after {
+      animation: none;
+    }
+  }
+
+  @keyframes fadeGradient {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
-import { gsap, ScrollTrigger } from '@/lib/gsap';
+import { gsap, ScrollTrigger } from '@/lib';
 
 interface UseScrollAnimationOptions {
   enabled?: boolean;
@@ -11,13 +11,19 @@ interface UseScrollAnimationOptions {
   ease?: string;
 }
 
-const DEFAULT_OPTIONS = {
+const FADEIN_OPTIONS = {
   enabled: true,
-  startTrigger: 'top 85%',
+  startTrigger: 'top 100%',
   endTrigger: 'bottom 0%',
   duration: 0.5,
   stagger: 0.3,
   ease: 'power1.inOut',
+  fastScrollEnd: true,
+} as const;
+
+const FADEOUT_OPTIONS = {
+  duration: 0.2,
+  ease: 'back.in',
 } as const;
 
 const HIDDEN_BELOW = {
@@ -35,8 +41,20 @@ const VISIBLE = {
   opacity: 1,
 } as const;
 
+const HIDE = {
+  opacity: 0,
+} as const;
+
 function sanitizeSelector(id: string): string {
   return CSS.escape(id);
+}
+
+/**
+ * Очищає всі інлайнові стилі GSAP з елементів після завершення анімації,
+ * щоб не блокувати CSS hover-ефекти.
+ */
+function clearGsapStyles(targets: Element | Element[]) {
+  gsap.set(targets, { clearProps: 'transform, x, y, scale' });
 }
 
 export function useScrollAnimation<T extends HTMLElement = HTMLElement>(
@@ -44,7 +62,7 @@ export function useScrollAnimation<T extends HTMLElement = HTMLElement>(
   options: UseScrollAnimationOptions = {}
 ) {
   const container = useRef<T>(null);
-  const config = { ...DEFAULT_OPTIONS, ...options };
+  const config = { ...FADEIN_OPTIONS, ...options };
 
   useGSAP(() => {
     if (!container.current || !config.enabled) return;
@@ -71,28 +89,35 @@ export function useScrollAnimation<T extends HTMLElement = HTMLElement>(
         gsap.fromTo(batch, HIDDEN_BELOW, {
           ...VISIBLE,
           ...animationConfig,
+          onComplete: () => clearGsapStyles(batch),
         });
       },
 
       onLeave: (batch) => {
-        gsap.set(batch, HIDDEN_ABOVE);
+        gsap.to(batch, {
+          ...HIDE,
+          ...FADEOUT_OPTIONS,
+        });
       },
 
       onEnterBack: (batch) => {
         gsap.fromTo(batch, HIDDEN_ABOVE, {
           ...VISIBLE,
           ...animationConfig,
+          onComplete: () => clearGsapStyles(batch),
         });
       },
 
       onLeaveBack: (batch) => {
-        gsap.set(batch, HIDDEN_BELOW);
+        gsap.to(batch, {
+          ...HIDE,
+          ...FADEOUT_OPTIONS,
+        });
       },
 
       start: config.startTrigger,
       end: config.endTrigger,
       interval: 0.3,
-      fastScrollEnd: true,
     });
 
     return () => {

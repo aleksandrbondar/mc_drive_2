@@ -3,7 +3,8 @@
 import Image from 'next/image';
 import { useAutoplay } from './useAutoplay';
 import styles from './Logo.module.css';
-import { POSTER_SRC, SITE_NAME, VIDEO_SRC } from '@/config/home.config';
+import { POSTER_SRC, SITE_NAME, VIDEO_SRC } from '@/config/home';
+import { ShadowWrapper } from '../ShadowWrapper';
 
 function LogoImage() {
   return (
@@ -38,8 +39,8 @@ function LogoVideo() {
 export function Logo() {
   const canAutoplay = useAutoplay(VIDEO_SRC);
   return (
-    <div className={styles.logo}>
+    <ShadowWrapper variant='accent' className={styles.logo}>
       {canAutoplay ? <LogoVideo /> : <LogoImage />}
-    </div>
+    </ShadowWrapper>
   );
 }

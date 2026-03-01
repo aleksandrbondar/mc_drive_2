@@ -32,7 +32,7 @@ export default function RootLayout({
         className={`${roboto.variable} ${inter.variable} antialiased`}
       >
         {children}
-        <DevCurrectRemHelper />
+        {process.env.NODE_ENV === "development" && <DevCurrectRemHelper />}
       </body>
     </html>
   );

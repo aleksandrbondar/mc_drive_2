@@ -1,3 +1,4 @@
+import { ShadowWrapper } from '../ShadowWrapper';
 import styles from './SectionRedirect.module.css';
 
 interface SectionRedirectProps {
@@ -6,8 +7,8 @@ interface SectionRedirectProps {
 }
 export function SectionRedirect({ children, dataGsapId }: SectionRedirectProps) {
   return (
-    <div data-gsap-id={dataGsapId} className={styles.container}>
+    <ShadowWrapper variant='accent' data-gsap-id={dataGsapId} className={styles.container}>
       {children}
-    </div>
+    </ShadowWrapper>
   );
 }

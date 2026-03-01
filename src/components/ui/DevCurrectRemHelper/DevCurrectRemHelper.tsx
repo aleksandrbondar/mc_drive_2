@@ -18,8 +18,6 @@ export const DevCurrectRemHelper = () => {
     return () => window.removeEventListener('resize', updateRem);
   }, []);
 
-  if (process.env.NODE_ENV !== 'development') return null;
-
   return (
     <div style={{
       position: 'fixed',

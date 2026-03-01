@@ -2,8 +2,12 @@
   position: absolute;
   pointer-events: none;
   transition: var(--transition-navbar);
-  border: 2px solid var(--color-accent);
   border-radius: 9999px;
   opacity: 0;
   will-change: opacity, block-size, inline-size, top, left;
+
+  outline-color: var(--color-accent);
+  outline-width: 0.125rem;
+  outline-style: solid;
+  outline-offset: -0.1rem;
 }

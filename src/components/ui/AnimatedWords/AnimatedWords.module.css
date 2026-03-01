@@ -16,7 +16,7 @@
   will-change: transform;
 }
 
-.word {
+.container span {
   block-size: 2em;
   color: var(--color-accent);
   text-shadow: 0 0 1px var(--foreground);

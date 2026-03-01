@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useNavbar } from './useNavbar';
 import { useNavbarIsOpen } from '@/store/navbarStore';
-import { LinkButton, NavbarHighlight } from '@/components/ui';
-import { ACCENT_NAV_LINK, NAV_LINKS } from '@/config/home.config';
+import { LinkButton, NavbarHighlight, ShadowWrapper } from '@/components/ui';
+import { ACCENT_NAV_LINK, NAV_LINKS } from '@/config/home';
 import type { Route } from 'next';
 import { ExternalLink } from 'lucide-react';
 
@@ -24,7 +24,8 @@ export function Navbar() {
   const { navbarRef, highlightRef, updateHighlight } = useNavbar();
 
   return (
-    <nav
+    <ShadowWrapper
+      as="nav"
       ref={navbarRef}
       className={styles.navbar}
       data-open={isOpen || undefined}
@@ -47,11 +48,12 @@ export function Navbar() {
             className={styles.link}
             data-navlink="true"
             data-active={isActive || undefined}
-            onMouseEnter={(e) => updateHighlight(e.currentTarget)}
-            onFocus={(e) => updateHighlight(e.currentTarget)}
-            onMouseLeave={() => updateHighlight()}
-            onBlur={() => updateHighlight()}
             onClick={(e) => updateHighlight(e.currentTarget)}
+            onMouseEnter={(e) => updateHighlight(e.currentTarget)}
+            onMouseLeave={() => updateHighlight()}
+            onFocus={(e) => updateHighlight(e.currentTarget)}
+            onBlur={() => updateHighlight()}
+            onTouchStart={(e) => updateHighlight(e.currentTarget)}
           >
             {link.label}
           </Link>
@@ -62,13 +64,13 @@ export function Navbar() {
         role="link"
         href={{ pathname: ACCENT_NAV_LINK.url }}
         className={styles.accentLink}
-        aria-label={ACCENT_NAV_LINK.title}
+        aria-label={ACCENT_NAV_LINK.ariaLabel}
         prefetch={false}
       >
         {ACCENT_NAV_LINK.title}
         <ExternalLink aria-hidden="true" />
       </LinkButton>
 
-    </nav>
+    </ShadowWrapper>
   );
 }

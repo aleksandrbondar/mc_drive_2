@@ -4,19 +4,23 @@
   --background: oklch(100% 0.00011 271.152);
   --foreground: oklch(24.033% 0.0524 272.464);
   --color-accent: oklch(79.381% 0.15797 79.377);
-  --color-gray: oklch(25.615% 0.00003 271.152);
+  --color-gray: oklch(44.59% 0.00005 271.152);
   --bg-accent: oklch(79.381% 0.15797 79.377 / 0.5);
-  --shadow-accent: oklch(79.381% 0.15797 79.377 / 0.25);
 
-  --bg-body-image: url('/bg-body.webp');
-  --bg-navbar-image: url('/bg-navbar.webp');
+  --bg-mask-image: url('/body-bg-mask.webp');
 
-  --transition-hover: all 0.3s ease-in-out;
-  --transition-navbar: all 0.3s ease-in-out;
+  --transition-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-hover: all 0.3s var(--transition-easing);
+  --transition-active: all 0.3s var(--transition-easing);
+  --transition-navbar: all 0.3s var(--transition-easing);
+  --transition-duration: 0.3s;
 
-  /* touch devices animation */
-  --active-scale: 0.75;
+  --active-scale: 0.95;
   --hover-scale: 1.05;
+
+  --translateY-up: -0.25rem;
+  --translateY-down: 0.25rem;
+  --rotateZ: 2.5deg;
 
   --header-height: 6rem;
   --footer-height: 6rem;
@@ -26,9 +30,8 @@
   --section-gap: 6rem;
 
   --border-radius: 1.5rem;
-  --border-radius-accent: 0rem 14rem 0rem 14rem;
 
-  --logo-z-index: 11;
-  --burger-z-index: 11;
+  --logo-z-index: 15;
+  --burger-z-index: 15;
   --navbar-z-index: 10;
 }
