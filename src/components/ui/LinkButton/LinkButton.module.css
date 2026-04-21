@@ -6,24 +6,32 @@
   padding-inline: 1.5rem;
   padding-block: 0.875rem;
   background-color: var(--color-accent);
-  border-radius: 2rem;
+  border-radius: 9999px;
   border-width: 0.125rem;
   border-style: solid;
+  border-color: var(--color-accent);
+  transition: border-color var(--transition-duration) var(--transition-easing);
   will-change: border-color;
 }
 
-.link:not(:hover, :focus-visible, :active) {
-  border-color: var(--color-accent);
+.shadow {
+  box-shadow: var(--shadow);
+  transition: border-color, box-shadow var(--transition-duration) var(--transition-easing);
+  will-change: border-color, box-shadow;
 }
 
 .link>svg {
   width: 1.5rem;
   height: 1.5rem;
-  transition: scale var(--transition-duration) var(--transition-easing);
-  will-change: scale;
 }
 
 @media (any-hover: hover) {
+
+  .link>svg {
+    transition: scale var(--transition-duration) var(--transition-easing);
+    will-change: scale;
+  }
+
   .link:is(:hover, :focus-visible) {
     border-color: var(--foreground);
 
@@ -31,18 +39,44 @@
       scale: var(--hover-scale);
     }
   }
+
+  .shadow:is(:hover, :focus-visible) {
+    box-shadow: var(--shadow-hover);
+  }
 }
 
 @media (any-hover: none) {
   .link:is(:active) {
     scale: var(--active-scale);
   }
+
+  .shadow:is(:active) {
+    box-shadow: var(--shadow-hover);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-  .link,
   .link>svg {
     transition: none;
+  }
+
+  .link:is(:hover, :focus-visible) {
+    border-color: var(--foreground);
+
+    svg {
+      scale: 1;
+    }
+  }
+
+  .shadow:is(:hover, :focus-visible) {
+    box-shadow: var(--shadow);
+  }
+
+  .link:is(:active) {
+    scale: 1;
+  }
+
+  .shadow:is(:active) {
+    box-shadow: var(--shadow);
   }
 }

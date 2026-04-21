@@ -5,55 +5,51 @@ import {
   HYPERDRIVE_LIST_HEADER,
   HYPERDRIVE_LIST_LINK,
   HYPERDRIVE_TITLE
-} from "@/config/home";
+} from "@/config/public/home";
 import styles from './HyperDrive.module.css'
-import { Section } from "@/components/layout";
+import { Section, SplitContainer } from "@/components/layout";
 import { useId } from "react";
-import { LinkButton, List, ShadowWrapper } from "@/components/ui";
+import { LinkButton, List } from "@/components/ui";
 import Image from "next/image";
 import DOMPurify from 'isomorphic-dompurify';
 import { ExternalLink } from "lucide-react";
+import { scrollReveal } from '@/utils';
 
 export function HyperDrive() {
-  const ariaId = useId();
-  const dataGsapId = useId();
+  const sectionAriaId = useId();
   const listAriaId = useId();
   return (
-    <Section aria-labelledby={ariaId} dataGsapId={dataGsapId}>
+    <Section aria-labelledby={sectionAriaId}>
       <h2
-        id={ariaId}
-        data-gsap-id={dataGsapId}
+        id={sectionAriaId}
+        {...scrollReveal('fade-up')}
         dangerouslySetInnerHTML={
           { __html: DOMPurify.sanitize(HYPERDRIVE_TITLE) }
         }
       />
       <p
-        data-gsap-id={dataGsapId}
+        {...scrollReveal('fade-up')}
         className={styles.description}
         dangerouslySetInnerHTML={
           { __html: DOMPurify.sanitize(HYPERDRIVE_DESCRIPTION) }
         }
       />
 
-      <div className={styles.container}>
-        <ShadowWrapper
-          variant="imageWrapper"
-          className={styles.imageWrapper}
-          style={{ aspectRatio: `${HYPERDRIVE_IMAGE.width} / ${HYPERDRIVE_IMAGE.height}` }}
-        >
+      <SplitContainer>
+        <SplitContainer.ImageWrapper>
           <Image
             draggable={false}
-            data-gsap-id={dataGsapId}
-            className={styles.image}
+            {...scrollReveal('fade-up')}
             src={HYPERDRIVE_IMAGE.src}
             alt={HYPERDRIVE_IMAGE.alt}
-            fill
+            width={HYPERDRIVE_IMAGE.width}
+            height={HYPERDRIVE_IMAGE.height}
             sizes="(max-width: 1024px) 100vw, 60vw"
             priority={false}
           />
-        </ShadowWrapper>
+        </SplitContainer.ImageWrapper>
 
-        <ShadowWrapper className={styles.content} data-gsap-id={dataGsapId}>
+        <SplitContainer.ContentWrapper {...scrollReveal('fade-up')}>
 
           <h3
             id={listAriaId}
@@ -81,8 +77,8 @@ export function HyperDrive() {
             <ExternalLink aria-hidden="true" />
           </LinkButton>
 
-        </ShadowWrapper>
-      </div>
+        </SplitContainer.ContentWrapper>
+      </SplitContainer>
     </Section>
   );
 }

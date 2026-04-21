@@ -6,17 +6,32 @@
 
 .item {
   position: relative;
+}
+
+.item::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  inline-size: 0;
+  block-size: 0.1rem;
+  background-color: var(--color-accent);
+  transition: inline-size var(--transition-duration) var(--transition-easing);
+  will-change: inline-size;
+}
+
+.content {
   display: flex;
   align-items: center;
   padding-block: 0.5rem;
   gap: 1rem;
   max-inline-size: 50ch;
   user-select: none;
-  transition: transform 0.3s ease-out;
+  transition: transform var(--transition-duration) var(--transition-easing);
   will-change: transform;
 }
 
-.item:not(:has(svg))::before {
+.content:not(:has(svg))::before {
   content: '';
   flex-shrink: 0;
   block-size: 0.5rem;
@@ -25,19 +40,7 @@
   background-color: var(--color-accent);
 }
 
-.item::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  inline-size: 0;
-  block-size: 0.1rem;
-  background-color: var(--color-accent);
-  transition: inline-size 0.3s ease-out;
-  will-change: inline-size;
-}
-
-.item:has(svg) svg {
+.content:has(svg) svg {
   flex-shrink: 0;
   width: 1.5rem;
   height: 1.5rem;
@@ -46,20 +49,22 @@
 
 @media (any-hover: hover) {
   .item:is(:hover, :focus-within) {
-    transform: translateX(0.5rem);
+    .content {
+      transform: translateX(var(--translateX-right));
+    }
 
-    &::after {
+    &::before {
       inline-size: 100%;
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .item {
+  .content {
     transition: none;
   }
 
-  .item::after {
+  .item::before {
     transition: none;
   }
 }

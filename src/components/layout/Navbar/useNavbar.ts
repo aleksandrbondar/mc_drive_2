@@ -48,10 +48,16 @@ export function useNavbar(): UseNavbarReturn {
         left: `${offsetLeft}px`,
         top: `${offsetTop}px`,
         inlineSize: `${offsetWidth}px`,
-        blockSize: `${offsetHeight}px`,
-        opacity: '1'
+        blockSize: `${offsetHeight}px`
       });
     });
+
+    setTimeout(() => {
+      // Fade in highlight after position update
+      if (highlight) {
+        highlight.style.opacity = '1';
+      }
+    }, NAVBAR_CLOSE_DELAY);
   }, []);
 
   // Close navbar when pathname changes

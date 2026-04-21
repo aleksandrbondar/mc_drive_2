@@ -6,7 +6,7 @@ interface NavbarHighlightProps {
 }
 
 export function NavbarHighlight({ highlightRef }: NavbarHighlightProps) {
-  const initStyle = { top: "50%", left: "50%", blockSize: 0, inlineSize: 0 };
+  const initStyle = { top: "50%", left: "50%", blockSize: 0, inlineSize: 0, opacity: 0 };
   return (
     <span
       style={initStyle}

@@ -20,7 +20,9 @@ interface ListItemProps extends ComponentProps<'li'> {
 export function ListItem({ children, className, ...props }: ListItemProps) {
   return (
     <li className={`${styles.item} ${className ?? ''}`} {...props}>
-      {children}
+      <span className={styles.content}>
+        {children}
+      </span>
     </li>
   );
 }

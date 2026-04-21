@@ -21,6 +21,7 @@
   --translateY-up: -0.25rem;
   --translateY-down: 0.25rem;
   --rotateZ: 2.5deg;
+  --translateX-right: 0.5rem;
 
   --header-height: 6rem;
   --footer-height: 6rem;
@@ -34,4 +35,39 @@
   --logo-z-index: 15;
   --burger-z-index: 15;
   --navbar-z-index: 10;
+
+  /* SHADOW */
+  --shadow-sizes-1-layer: 0.25rem 0.75rem 1.5rem 0;
+  --shadow-color-1-layer: 30.203% 0.0007 -0.013;
+  --shadow-opacity-1-layer: 0.05;
+  --shadow-opacity-1-layer-hover: 0.15;
+
+  --shadow-sizes-2-layer: 0 0 0.5rem 0;
+  --shadow-color-2-layer: 40.443% -0.0015 -0.0092;
+  --shadow-opacity-2-layer: 0.1;
+  --shadow-opacity-2-layer-hover: 0.3;
+
+  --shadow:
+    var(--shadow-sizes-1-layer) oklab(var(--shadow-color-1-layer) / var(--shadow-opacity-1-layer)),
+    var(--shadow-sizes-2-layer) oklab(var(--shadow-color-2-layer) / var(--shadow-opacity-2-layer));
+  --shadow-hover:
+    var(--shadow-sizes-1-layer) oklab(var(--shadow-color-1-layer) / var(--shadow-opacity-1-layer-hover)),
+    var(--shadow-sizes-2-layer) oklab(var(--shadow-color-2-layer) / var(--shadow-opacity-2-layer-hover));
+
+  --shadow-accent-color-1-layer: 65% 0.05 0.12;
+  --shadow-accent-opacity-1-layer: 0.12;
+  --shadow-accent-opacity-1-layer-hover: 0.3;
+
+  --shadow-accent-color-2-layer: 55% 0.07 0.14;
+  --shadow-accent-opacity-2-layer: 0.15;
+  --shadow-accent-opacity-2-layer-hover: 0.4;
+
+  --shadow-accent:
+    var(--shadow-sizes-1-layer) oklab(var(--shadow-accent-color-1-layer) / var(--shadow-accent-opacity-1-layer)),
+    var(--shadow-sizes-2-layer) oklab(var(--shadow-accent-color-2-layer) / var(--shadow-accent-opacity-2-layer));
+  --shadow-accent-hover:
+    var(--shadow-sizes-1-layer) oklab(var(--shadow-accent-color-1-layer) / var(--shadow-accent-opacity-1-layer-hover)),
+    var(--shadow-sizes-2-layer) oklab(var(--shadow-accent-color-2-layer) / var(--shadow-accent-opacity-2-layer-hover));
+
+  --shadow-image-filter: drop-shadow(0 0 0.75rem var(--foreground));
 }

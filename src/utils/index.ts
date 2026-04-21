@@ -1,1 +1,2 @@
-export * from "./scrollAnimation";
+export * from './scrollReveal';
+export * from './sortArray';

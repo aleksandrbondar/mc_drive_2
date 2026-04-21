@@ -1,0 +1,38 @@
+.grid {
+  display: grid;
+  justify-content: center;
+  grid-auto-rows: 1fr;
+  gap: 1rem;
+}
+
+@media (any-hover: hover) {
+  .grid:has(:hover, :focus-within) {
+
+    li:is(:hover, :focus-visible) {
+      background-color: var(--color-accent);
+      z-index: 1;
+    }
+
+    li:not(:is(:hover, :focus-visible)) {
+      background-color: var(--background);
+    }
+  }
+}
+
+@container section (inline-size >=85rem) {
+  .grid {
+    grid-template-columns: repeat(4, 20rem);
+  }
+}
+
+@container section (45rem <=inline-size < 85rem) {
+  .grid {
+    grid-template-columns: repeat(2, 20rem);
+  }
+}
+
+@container section (inline-size < 45rem) {
+  .grid {
+    grid-template-columns: repeat(2, 14rem);
+  }
+}

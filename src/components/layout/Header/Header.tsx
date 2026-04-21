@@ -3,7 +3,7 @@ import styles from './Header.module.css';
 import { Navbar } from '../Navbar';
 import { LinkButton } from '@/components/ui';
 import { ExternalLink } from 'lucide-react';
-import { ACCENT_NAV_LINK } from '@/config/home';
+import { ACCENT_NAV_LINK } from '@/config/public';
 
 export function Header() {
   return (
@@ -13,6 +13,7 @@ export function Header() {
         <Navbar />
         <div className={styles.actions}>
           <LinkButton
+            shadow
             role="link"
             href={{ pathname: ACCENT_NAV_LINK.url }}
             className={styles.accentLink}

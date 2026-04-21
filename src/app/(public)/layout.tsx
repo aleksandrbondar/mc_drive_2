@@ -8,9 +8,7 @@ export default function PublicLayout({ children, }: Readonly<{ children: React.R
       <Header />
       <ScrollAnimationProvider>
         {children}
-        <section style={{ height: '100vh' }} />
       </ScrollAnimationProvider>
-
       <Footer />
     </>
   );

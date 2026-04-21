@@ -4,6 +4,9 @@
   border-radius: 50%;
   aspect-ratio: 1 / 1;
   block-size: 100%;
+  box-shadow: var(--shadow);
+  transition: box-shadow var(--transition-duration) var(--transition-easing);
+  will-change: box-shadow;
 }
 
 .video,
@@ -23,6 +26,7 @@
 /* TODO: add animation */
 @media (any-hover: hover) {
   .logo:is(:hover, :focus-visible) {
+    box-shadow: var(--shadow-hover);
 
     .video,
     .image {
@@ -33,6 +37,7 @@
 
 @media (any-hover: none) {
   .logo:is(:active) {
+    box-shadow: var(--shadow-hover);
 
     .video,
     .image {
@@ -42,6 +47,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .logo {
+    transition: none;
+  }
 
   .video,
   .image {

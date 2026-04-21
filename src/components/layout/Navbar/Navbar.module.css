@@ -106,9 +106,24 @@
       display: flex;
       position: relative;
       border-radius: 999px;
+      box-shadow: var(--shadow);
+      transition: box-shadow var(--transition-duration) var(--transition-easing);
+      will-change: box-shadow;
     }
 
     .accentLink {
       display: none !important;
+    }
+
+    @media (any-hover: hover) {
+      .navbar:hover {
+        box-shadow: var(--shadow-hover);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .navbar {
+        transition: none;
+      }
     }
   }

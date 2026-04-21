@@ -1,0 +1,161 @@
+.card {
+  --line-length: 80%;
+  --line-thickness: 0.05rem;
+  --line-color: var(--foreground);
+
+  position: relative;
+}
+
+.cardInner {
+  block-size: 100%;
+  inline-size: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--background);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition-duration) var(--transition-easing),
+    box-shadow var(--transition-duration) var(--transition-easing);
+  will-change: transform, box-shadow;
+}
+
+.card::before,
+.card::after {
+  display: none;
+  content: '';
+  position: absolute;
+  transform: translateY(-50%) translateX(-50%);
+  background-color: var(--line-color);
+  pointer-events: none;
+}
+
+.card::before {
+  inset-block-start: 50%;
+  inset-inline-end: calc(var(--gap-grid) / 2 * -1);
+  inline-size: var(--line-thickness);
+  block-size: var(--line-length);
+}
+
+.card::after {
+  inset-block-start: calc(var(--gap-grid) / 2 * -1);
+  inset-inline-start: 50%;
+  inline-size: var(--line-length);
+  block-size: var(--line-thickness);
+}
+
+.verticalLine::before {
+  display: block;
+}
+
+.horizontalLine::after {
+  display: block;
+}
+
+.selfStart {
+  justify-self: start;
+}
+
+.selfEnd {
+  justify-self: end;
+}
+
+.selfCenter {
+  justify-self: center;
+}
+
+.imageWrapper {
+  flex-shrink: 0;
+  inline-size: 6.25rem;
+  block-size: 6.25rem;
+  border-radius: 0.25rem;
+  order: 1;
+  transition: transform var(--transition-duration) var(--transition-easing);
+  will-change: transform;
+}
+
+
+.imageWrapper:has(img, svg) {
+  * {
+    border-radius: inherit;
+  }
+}
+
+.imageWrapper:has(img) {
+  img {
+    inline-size: 100%;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+.imageWrapper:has(svg) {
+  svg {
+    color: var(--color-accent);
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.content {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.title {
+  position: relative;
+  text-wrap: nowrap;
+}
+
+.description {
+  margin-block-end: 0;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inline-size: 0;
+  block-size: 0.1rem;
+  background-color: var(--color-accent);
+  transition: inline-size var(--transition-duration) var(--transition-easing);
+  will-change: inline-size;
+}
+
+@media (any-hover: hover) {
+
+  .card:is(:hover, :focus-visible) {
+
+    .cardInner {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(var(--translateY-up));
+    }
+
+    .imageWrapper {
+      transform: scale(var(--hover-scale)) rotateZ(var(--rotateZ));
+    }
+
+    .title::after {
+      inline-size: 100%;
+    }
+  }
+}
+
+@media (any-hover: none) {
+
+  .card:is(:active) {
+
+    .cardInner {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(var(--translateY-up));
+    }
+
+    .imageWrapper {
+      transform: scale(var(--hover-scale)) rotateZ(var(--rotateZ));
+    }
+  }
+}

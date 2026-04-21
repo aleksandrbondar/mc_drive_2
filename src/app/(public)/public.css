@@ -51,27 +51,11 @@
     animation-duration: 5s;
   }
 
-  main [data-animate] {
-    will-change: transform, opacity, filter, scale;
-  }
-
   img {
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
     -webkit-tap-highlight-color: transparent;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-
-    main [data-animate] {
-      will-change: auto;
-    }
-
-    main::before,
-    main::after {
-      animation: none;
-    }
   }
 
   @keyframes fadeGradient {
@@ -81,5 +65,26 @@
 
     100% {
       opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    main *:where([data-animate]) {
+      visibility: visible;
+    }
+
+    main::before,
+    main::after {
+      animation: none;
+    }
+  }
+
+  main *:where([data-animate]) {
+    visibility: hidden;
+  }
+
+  @media (scripting: none) {
+    main *:where([data-animate]) {
+      visibility: visible;
     }
   }

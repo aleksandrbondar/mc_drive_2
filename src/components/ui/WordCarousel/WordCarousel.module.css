@@ -1,0 +1,29 @@
+.wrapper {
+  position: relative;
+  display: inline-block;
+  block-size: 1.15em;
+  padding-inline: 0.125rem;
+  overflow: hidden;
+  vertical-align: text-bottom;
+  contain: layout style paint;
+  border-block-end: 0.0625rem solid var(--foreground);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.item {
+  block-size: 2em;
+  color: var(--color-accent);
+  text-shadow: 0 0 0.0625rem var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container {
+    animation: none !important;
+    will-change: auto;
+  }
+}

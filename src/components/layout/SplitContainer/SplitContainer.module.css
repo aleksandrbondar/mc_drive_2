@@ -1,0 +1,69 @@
+.container {
+  gap: 3rem;
+}
+
+.imageWrapper {
+  position: relative;
+
+  img {
+    object-fit: contain;
+    filter: var(--shadow-image-filter);
+  }
+}
+
+.contentWrapper {
+  padding: 2rem;
+  background-color: var(--background);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  transition: box-shadow var(--transition-duration) var(--transition-easing);
+  will-change: box-shadow;
+}
+
+@media (aspect-ratio < 1/1) {
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .imageWrapper {
+    inline-size: 100%;
+  }
+}
+
+@media (aspect-ratio >=1/1) {
+  .container {
+    display: grid;
+    place-items: center;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+  }
+
+  .imageWrapper {
+    block-size: 100%;
+    justify-self: end;
+  }
+
+  .contentWrapper {
+    justify-self: start;
+  }
+}
+
+@media (any-hover: hover) {
+  .contentWrapper:is(:hover, :focus-within) {
+    box-shadow: var(--shadow-hover);
+  }
+}
+
+@media (any-hover: none) {
+  .contentWrapper:is(:active) {
+    box-shadow: var(--shadow-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contentWrapper {
+    transition: none;
+  }
+}

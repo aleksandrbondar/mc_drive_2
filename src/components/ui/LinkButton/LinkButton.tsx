@@ -1,19 +1,22 @@
 import Link from "next/link";
 import styles from "./LinkButton.module.css";
-import shadowStyles from "@/components/ui/ShadowWrapper/ShadowWrapper.module.css";
 import { ComponentProps } from "react";
+import clsx from "clsx";
 
-type LinkProps = ComponentProps<typeof Link>;
+type LinkProps = ComponentProps<typeof Link> & {
+  shadow?: boolean;
+};
 
 export function LinkButton({
   children,
   className,
+  shadow = false,
   ...linkProps }: LinkProps) {
   return (
     <Link
       draggable={false}
       role="link"
-      className={`${shadowStyles.shadowWrapper} ${shadowStyles.accent} ${styles.link} ${className ?? ''}`}
+      className={clsx(styles.link, shadow && styles.shadow, className)}
       {...linkProps}
     >
       {children}

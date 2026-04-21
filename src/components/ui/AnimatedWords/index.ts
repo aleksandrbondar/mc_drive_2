@@ -1,1 +1,0 @@
-export { AnimatedWords } from './AnimatedWords';

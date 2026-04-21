@@ -1,101 +1,181 @@
 'use client';
 
-import { useRef, createContext, useCallback } from 'react';
+import { useRef, createContext, useCallback, useEffect, useMemo } from 'react';
 import { useGSAP } from '@gsap/react';
-import { gsap, ScrollTrigger } from '@/lib';
-import { SCROLL_ANIMATION_DEFAULTS, FADE_OUT_CONFIG } from '@/config/scrollAnimation';
+import { gsap, ScrollTrigger } from '@/lib/gsap';
+import { usePathname } from 'next/navigation';
 import {
-  getElementConfig,
-  sortBatchByOrder,
-  buildReverseFrom,
-  clearGsapStyles,
-} from '@/utils/scrollAnimation';
-import type { AnimationDirection } from '@/types/gsap.types';
+  SCROLL_ANIMATION_DEFAULTS,
+  ANIMATION_VARIANTS,
+} from '@/config/scrollAnimation';
 
-// ─── Context ────────────────────────────────────────────────────────────────
+// ─── Types ──────────────────────────────────────────────────────────────────
+// → types/scrollAnimation.ts
+
+interface ElementAnimationConfig {
+  from: gsap.TweenVars;
+  to: gsap.TweenVars;
+  delay: number;
+  duration: number;
+  ease: string;
+}
 
 interface ScrollAnimationContextValue {
-  /** Recalculating ScrollTrigger (after DOM changes, image loading, etc.). */
+  /** Refresh ScrollTrigger positions (after DOM changes, image loading, etc.). */
   refresh: () => void;
 }
 
-export const ScrollAnimationContext = createContext<ScrollAnimationContextValue>({
+// ─── Utils ──────────────────────────────────────────────────────────────────
+// → utils/scrollAnimation.ts
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function parseAnimateAttribute(raw: string): { from: gsap.TweenVars; to: gsap.TweenVars } {
+  const from: gsap.TweenVars = {};
+  const to: gsap.TweenVars = {};
+  let hasOpacity = false;
+
+  for (const name of raw.trim().split(/\s+/)) {
+    const variant = ANIMATION_VARIANTS[name as keyof typeof ANIMATION_VARIANTS];
+    if (!variant) continue;
+    Object.assign(from, variant.from);
+    Object.assign(to, variant.to);
+    if ('autoAlpha' in variant.from) hasOpacity = true;
+  }
+
+  // Implicit fade for variants that don't define autoAlpha
+  if (!hasOpacity) { from.autoAlpha = 0; to.autoAlpha = 1; }
+
+  return { from, to };
+}
+
+/**
+ * Supported data-attributes:
+ * - `data-animate`          — variants separated by space (e.g. "fade-up blur-in")
+ * - `data-animate-delay`    — extra delay in seconds
+ * - `data-animate-duration` — custom duration in seconds
+ * - `data-animate-ease`     — custom GSAP easing
+ */
+function getElementConfig(el: HTMLElement): ElementAnimationConfig {
+  const { from, to } = parseAnimateAttribute(el.dataset.animate ?? 'fade-up');
+  return {
+    from,
+    to,
+    delay: parseFloat(el.dataset.animateDelay ?? '0'),
+    duration: parseFloat(el.dataset.animateDuration ?? String(SCROLL_ANIMATION_DEFAULTS.duration)),
+    ease: el.dataset.animateEase ?? SCROLL_ANIMATION_DEFAULTS.ease,
+  };
+}
+
+// ─── Context ────────────────────────────────────────────────────────────────
+// → components/providers/ScrollAnimationContext.ts
+
+const ScrollAnimationContext = createContext<ScrollAnimationContextValue>({
   refresh: () => { },
 });
 
 // ─── Provider ───────────────────────────────────────────────────────────────
+// → components/providers/ScrollAnimationProvider.tsx
+function ScrollAnimationProvider({ children }: { children: React.ReactNode }) {
+  const wrapper = useRef<HTMLElement>(null);
+  const pathname = usePathname();
 
-interface ScrollAnimationProviderProps {
-  children: React.ReactNode;
-}
+  // Disable browser scroll restoration so it doesn't fight with our scroll-to-top
+  useEffect(() => {
+    const prev = history.scrollRestoration;
+    history.scrollRestoration = 'manual';
+    return () => { history.scrollRestoration = prev; };
+  }, []);
 
-export function ScrollAnimationProvider({ children }: ScrollAnimationProviderProps) {
-  const wrapper = useRef<HTMLDivElement>(null);
+  // Scroll to top on every page navigation
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   useGSAP(
     () => {
       if (!wrapper.current) return;
 
-      const allElements = wrapper.current.querySelectorAll<HTMLElement>('[data-animate]');
-      if (allElements.length === 0) return;
+      const elements = Array.from(
+        wrapper.current.querySelectorAll<HTMLElement>('[data-animate]'),
+      );
+      if (elements.length === 0) return;
 
-      const elementsArray = Array.from(allElements);
+      const configCache = new WeakMap<HTMLElement, ElementAnimationConfig>();
+      for (const el of elements) configCache.set(el, getElementConfig(el));
 
-      // ── Initial styles ─────────────────────────────────────────────────
-      for (const el of elementsArray) {
-        const { from } = getElementConfig(el);
-        gsap.set(el, from);
+      const getConfig = (el: HTMLElement) => configCache.get(el)!;
+
+      // If user prefers reduced motion — show everything instantly, skip animations
+      if (prefersReducedMotion()) {
+        for (const el of elements) {
+          gsap.set(el, { ...getConfig(el).to, clearProps: 'transform,filter' });
+        }
+        return;
       }
 
-      // ── Batch animation ──────────────────────────────────────────────────
-      const animateBatch = (batch: Element[], direction: AnimationDirection) => {
-        const sorted = sortBatchByOrder(batch);
+      // Set initial hidden state for all elements
+      for (const el of elements) gsap.set(el, getConfig(el).from);
 
-        sorted.forEach((el, sortedIndex) => {
-          const config = getElementConfig(el);
-          const fromVars =
-            direction === 'enter' ? config.from : buildReverseFrom(config.from);
+      // Track which elements have already animated (once:true)
+      // so refreshInit doesn't re-hide them when refresh() is called externally
+      const animated = new Set<HTMLElement>();
 
-          gsap.fromTo(el, fromVars, {
-            ...config.to,
-            duration: config.duration,
-            delay: sortedIndex * SCROLL_ANIMATION_DEFAULTS.baseStagger + config.delay,
-            ease: config.ease,
-            overwrite: 'auto',
-            onComplete: () => clearGsapStyles(el),
-          });
-        });
+      // Reset transforms before ScrollTrigger remeasures positions.
+      // Only for elements not yet animated — already-visible ones are untouched.
+      const onRefreshInit = () => {
+        for (const el of elements) {
+          if (animated.has(el)) continue;
+          gsap.set(el, { ...getConfig(el).to, autoAlpha: 0 });
+        }
       };
+      ScrollTrigger.addEventListener('refreshInit', onRefreshInit);
 
-      ScrollTrigger.batch(elementsArray, {
-        onEnter: (batch) => animateBatch(batch, 'enter'),
-        onLeave: (batch) => gsap.to(batch, FADE_OUT_CONFIG),
-        onEnterBack: (batch) => animateBatch(batch, 'enterBack'),
-        onLeaveBack: (batch) => gsap.to(batch, FADE_OUT_CONFIG),
+      ScrollTrigger.batch(elements, {
+        onEnter: (batch) => {
+          (batch as HTMLElement[]).forEach((el, index) => {
+            const config = getConfig(el);
+            gsap.fromTo(el, config.from, {
+              ...config.to,
+              duration: config.duration,
+              delay: index * SCROLL_ANIMATION_DEFAULTS.stagger + config.delay,
+              ease: config.ease,
+              overwrite: 'auto',
+              onComplete: () => {
+                gsap.set(el, { clearProps: 'transform,filter' });
+                animated.add(el);
+              },
+            });
+          });
+        },
         start: SCROLL_ANIMATION_DEFAULTS.start,
-        end: SCROLL_ANIMATION_DEFAULTS.end,
         interval: SCROLL_ANIMATION_DEFAULTS.interval,
+        once: true,
       });
 
-      // Elements already visible on load
       ScrollTrigger.refresh();
 
-      return () => {
-        ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-      };
+      return () => ScrollTrigger.removeEventListener('refreshInit', onRefreshInit);
     },
-    { scope: wrapper },
+    {
+      scope: wrapper,
+      dependencies: [pathname],
+      revertOnUpdate: true,
+    },
   );
 
-  const refresh = useCallback(() => {
-    ScrollTrigger.refresh();
-  }, []);
+  const refresh = useCallback(() => ScrollTrigger.refresh(), []);
+  const contextValue = useMemo(() => ({ refresh }), [refresh]);
 
   return (
-    <ScrollAnimationContext.Provider value={{ refresh }}>
-      <main ref={wrapper} role="main" aria-label="Основний контент сторінки">
+    <ScrollAnimationContext.Provider value={contextValue}>
+      <main ref={wrapper} aria-label="Основний контент сторінки">
         {children}
       </main>
     </ScrollAnimationContext.Provider>
   );
 }
+
+export { ScrollAnimationProvider, ScrollAnimationContext };

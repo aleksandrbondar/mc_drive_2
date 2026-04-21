@@ -1,0 +1,73 @@
+.item {
+  container-name: tile-card;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  justify-content: flex-start;
+  padding-block: 2rem;
+  padding-inline: 1rem;
+  border-radius: calc(var(--border-radius) / 2);
+  border-width: 0.0625rem;
+  border-style: solid;
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow);
+  transition: box-shadow var(--transition-duration) var(--transition-easing),
+    transform var(--transition-duration) var(--transition-easing),
+    border-color var(--transition-duration) var(--transition-easing),
+    background-color var(--transition-duration) var(--transition-easing);
+  will-change: transform, box-shadow, border-color;
+  overflow: hidden;
+
+}
+
+.default {
+  background-color: var(--background);
+}
+
+.accent {
+  background-color: var(--color-accent);
+}
+
+.icon {
+  --icon-size: 6.25rem;
+  color: var(--foreground);
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+  flex-shrink: 0;
+  stroke-width: 0.05rem;
+}
+
+@media (any-hover: hover) {
+  .item:is(:hover, :focus-visible) {
+    transform: scale(var(--hover-scale));
+    box-shadow: var(--shadow-hover);
+    border-color: var(--foreground);
+  }
+}
+
+@media (any-hover: none) {
+  .item:is(:active) {
+    transform: scale(var(--active-scale));
+    box-shadow: var(--shadow-active);
+    border-color: var(--foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}
+
+
+@container tile-card (inline-size < 20rem) {
+  .item {
+    padding-block: 1rem;
+  }
+
+  .icon {
+    --icon-size: 4.25rem;
+  }
+}

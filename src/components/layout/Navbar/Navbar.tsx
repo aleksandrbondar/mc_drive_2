@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useNavbar } from './useNavbar';
 import { useNavbarIsOpen } from '@/store/navbarStore';
-import { LinkButton, NavbarHighlight, ShadowWrapper } from '@/components/ui';
-import { ACCENT_NAV_LINK, NAV_LINKS } from '@/config/home';
+import { LinkButton, NavbarHighlight } from '@/components/ui';
+import { ACCENT_NAV_LINK, NAV_LINKS } from '@/config/public';
 import type { Route } from 'next';
 import { ExternalLink } from 'lucide-react';
 
@@ -24,8 +24,7 @@ export function Navbar() {
   const { navbarRef, highlightRef, updateHighlight } = useNavbar();
 
   return (
-    <ShadowWrapper
-      as="nav"
+    <nav
       ref={navbarRef}
       className={styles.navbar}
       data-open={isOpen || undefined}
@@ -71,6 +70,6 @@ export function Navbar() {
         <ExternalLink aria-hidden="true" />
       </LinkButton>
 
-    </ShadowWrapper>
+    </nav>
   );
 }

@@ -1,0 +1,33 @@
+.brandName {
+  position: relative;
+  color: var(--foreground);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 2.5vw, 3rem);
+  letter-spacing: -0.05em;
+  font-weight: 500;
+  line-height: 1.1;
+  font-style: italic;
+  text-transform: uppercase;
+  background-color: var(--color-accent);
+  padding-block: 1rem;
+  padding-inline-end: 3rem;
+  border-end-end-radius: 9999px;
+  border-start-end-radius: 9999px;
+}
+
+.brandName::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-accent);
+  z-index: -1;
+  top: 0;
+  left: 1;
+  transform: translateX(-100%);
+}
+
+.accent {
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--foreground);
+}
